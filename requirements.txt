@@ -1,0 +1,10 @@
+pymupdf
+fastembed
+chromadb
+python-dotenv
+google-generativeai
+tqdm
+numpy
+streamlit
+pdf2image 
+pytesseract
