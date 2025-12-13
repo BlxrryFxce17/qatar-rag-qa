@@ -1,7 +1,7 @@
 BENCH = [
     {
         "question": "What is Qatar's projected real GDP growth in 2025?",
-        "expected_pages": {39},  # Table 1: Selected Macroeconomic Indicators
+        "expected_pages": {39}, 
     },
     {
         "question": "What is the projected real GDP growth in 2024?",
@@ -13,13 +13,12 @@ BENCH = [
     },
     {
         "question": "What is the current account surplus in 2023 as a percent of GDP?",
-        "expected_pages": {36},  # Balance of Payments table
+        "expected_pages": {36},  
     },
     {
         "question": "What is Qatar's headline inflation in 2024?",
         "expected_pages": {39},
     },
-    # add more covering text, tables, maybe figure captions
 ]
 
 
@@ -40,7 +39,7 @@ def load_index():
 
 
 def build_embedder():
-    # Build once and reuse for all queries
+
     return TextEmbedding()
 
 
