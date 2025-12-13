@@ -45,17 +45,14 @@ def chunk_pages(pages):
                 )
             start = end - CHUNK_OVERLAP
 
-    # 2) OCR chunks (full-page text for now)
+    # 2) OCR chunks for pages with little text
     ocr_chunks = ocr_pdf_pages(DATA_PATH)
     chunks.extend(ocr_chunks)
 
     return chunks
 
 def ocr_pdf_pages(pdf_path: str, dpi: int = 300):
-    """
-    Run OCR on all pages of a PDF and return a list of dicts:
-    [{"page_num": int, "text": str, "id": str}, ...]
-    """
+
     images = convert_from_path(pdf_path, dpi=dpi)
     ocr_chunks = []
 
