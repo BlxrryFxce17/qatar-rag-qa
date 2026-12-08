@@ -1,219 +1,84 @@
-# Qatar RAG Q&A System
-
-A sophisticated Retrieval-Augmented Generation (RAG) system for question-answering over Qatar-related documents. This project demonstrates an end-to-end implementation of RAG architecture using a local Chroma vector database and LLM backend for accurate, context-aware responses.
-
-## Overview
-
-This system ingests PDF documents about Qatar, builds a vector knowledge base using embeddings, and enables users to ask questions that are answered by retrieving relevant document chunks and using an LLM to generate accurate responses.
-
-**Key Capabilities:**
-- Extract and chunk Qatar PDF documents
-- Build a local vector store with Chroma DB
-- Retrieve relevant context for user queries
-- Generate accurate answers using LLM
-- Simple evaluation framework for Q&A quality
-
-## Tech Stack
-
-- **Vector Database**: Chroma DB (local, lightweight)
-- **Embeddings**: Sentence transformers or OpenAI embeddings
-- **LLM Backend**: OpenAI API or compatible service
-- **Framework**: LangChain (for RAG pipeline orchestration)
-- **UI**: Streamlit (for interactive interface)
-- **Language**: Python 3.8+
-
-## Project Structure
-
-```
-qatar-rag-qa/
-├── chroma_db/                  # Local Chroma vector database (auto-created)
-├── data/
-│   ├── qatar_test_doc.pdf       # Source PDF document
-│   └── qatar_chunks_embeddings.npz # Pre-computed embeddings (optional)
-├── src/
-│   ├── app_streamlit.py         # Streamlit web UI
-│   ├── ingest.py                # Builds the vector database
-│   ├── retriever.py             # Document retrieval logic
-│   ├── qa_chain.py              # RAG pipeline orchestration
-│   ├── eval.py                  # Evaluation metrics & validation
-│   └── test.py                  # Sanity checks & unit tests
-├── .env                        # Environment variables (API keys)
-├── requirements.txt            # Python dependencies
-├── report.pdf                 # Project documentation/report
-└── README.md                  # This file
-```
-
-## Installation & Setup
-
-### Prerequisites
-
-- Python 3.8 or higher
-- pip or conda package manager
-- An API key for a language model provider (OpenAI recommended)
-
-### Step-by-Step Installation
-
-1. **Clone the repository:**
-```bash
-git clone https://github.com/BlxrryFxce17/qatar-rag-qa.git
-cd qatar-rag-qa
-```
-
-2. **Create a virtual environment (recommended):**
-```bash
-python -m venv venv
-
-# On Linux/macOS:
-source venv/bin/activate
-
-# On Windows:
-venv\Scripts\activate
-```
-
-3. **Install dependencies:**
-```bash
-pip install -r requirements.txt
-```
-
-4. **Configure environment variables:**
-
-Create or update your `.env` file with your API credentials:
-```
-OPENAI_API_KEY=your_openai_api_key_here
-CHROMA_DB_PATH=./chroma_db
-```
-
-## Quick Start
-
-### 1. Build the Vector Database
-
-Ingest the Qatar document and build the vector store:
-```bash
-python -m src.ingest
-```
-
-This script:
-- Loads the PDF from `data/qatar_test_doc.pdf`
-- Splits it into chunks
-- Generates embeddings for each chunk
-- Stores them in the local Chroma database
-
-### 2. Launch the Interactive Application
-
-Start the Streamlit web interface:
-```bash
-streamlit run src/app_streamlit.py
-```
-
-Then open your browser and navigate to the URL displayed (typically `http://localhost:8501`).
-
-### 3. Ask Questions
-
-Type your question about Qatar in the text input. The system will:
-1. Retrieve relevant document chunks
-2. Pass them to the LLM along with your question
-3. Return a comprehensive answer with source references
-
-## Running Evaluations
-
-To evaluate the RAG system's performance on a predefined test set:
-
-```bash
-python -m src.eval
-```
-
-This generates metrics such as:
-- Answer relevance scores
-- Context retrieval accuracy
-- Token usage statistics
-
-## System Architecture
-
-```
-User Query
-    ↓
-Retriever (Chroma DB)
-    ↓
-Retrieved Context Chunks
-    ↓
-RAG Chain (LangChain)
-    ↓
-LLM (OpenAI API)
-    ↓
-Generated Answer
-```
-
-## Configuration
-
-### Embeddings
-
-You can configure different embedding models in `qa_chain.py`:
-- OpenAI embeddings (recommended)
-- Hugging Face sentence transformers
-- Local embedding models
-
-### LLM Settings
-
-Adjust LLM parameters:
-- `temperature`: Controls randomness (0-1)
-- `max_tokens`: Limits response length
-- `top_p`: Nucleus sampling parameter
-
-## Troubleshooting
-
-**Issue: "API key not found"**
-- Ensure your `.env` file is in the project root
-- Verify your API key is correct
-- Check that the `.env` file is not in `.gitignore`
-
-**Issue: "No documents retrieved"**
-- Ensure the vector database was built: `python -m src.ingest`
-- Check that the PDF file exists in `data/`
-- Verify Chroma DB directory has been created
-
-**Issue: Low answer quality**
-- Try adjusting the retrieval parameters (chunk size, overlap)
-- Ensure the document is relevant to your questions
-- Experiment with different embedding models
-
-## Future Enhancements
-
-- [ ] Multi-document support
-- [ ] Streaming responses
-- [ ] Query expansion techniques
-- [ ] Caching for faster responses
-- [ ] Web API (FastAPI)
-- [ ] Docker containerization
-- [ ] Advanced RAG techniques (HyDE, Metadata filtering)
-- [ ] Performance analytics dashboard
-
-## Performance Metrics
-
-The system tracks:
-- Retrieval latency
-- LLM response time
-- Token usage and costs
-- Answer relevance scores
-
-## Contributing
-
-Contributions are welcome! Please feel free to:
-1. Fork the repository
-2. Create a feature branch
-3. Submit a pull request
-
-## License
-
-This project is for educational and research purposes. See LICENSE file for details.
-
-## Author
-
-Created by Akash Verma (BlxrryFxce17)
-
-## Support & Contact
-
-For issues, questions, or suggestions, please open an issue on GitHub or contact the author.
+<div align="center">
+  <h1>Qatar RAG Q&A</h1>
+  <p>A document question-answering demo grounded in the IMF’s Qatar Article IV report. It finds relevant PDF passages and asks Gemini to answer with page references.</p>
+  <p>
+    <a href="report.pdf"><img src="https://img.shields.io/badge/Project_Report_(PDF)-24292F?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Project Report (PDF)" /></a>
+    <a href="#getting-started"><img src="https://img.shields.io/badge/Run_Locally-2563EB?style=for-the-badge" alt="Run Locally" /></a>
+    <a href="#evaluate-retrieval"><img src="https://img.shields.io/badge/Evaluate_Retrieval-2D8659?style=for-the-badge" alt="Evaluate Retrieval" /></a>
+  </p>
+  <p>
+    <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&amp;logo=python&amp;logoColor=white" alt="Python" />
+    <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&amp;logo=streamlit&amp;logoColor=white" alt="Streamlit" />
+    <img src="https://img.shields.io/badge/FastEmbed-5964B7?style=for-the-badge" alt="FastEmbed" />
+    <img src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&amp;logo=numpy&amp;logoColor=white" alt="NumPy" />
+    <img src="https://img.shields.io/badge/Gemini-4285F4?style=for-the-badge&amp;logo=googlegemini&amp;logoColor=white" alt="Gemini" />
+  </p>
+</div>
 
 ---
 
-**Happy exploring Qatar with AI!** 🆮🇪
+## Features
+
+- Extracts PDF text with PyMuPDF and can pick up scanned text with Poppler and Tesseract OCR.
+- Embeds chunks with FastEmbed and ranks them by cosine similarity in NumPy.
+- Passes the selected chunks and their page numbers to Gemini. The prompt asks for a source-grounded answer or an explicit “not found.”
+- Offers a Streamlit interface and a small benchmark that checks whether retrieval finds expected pages.
+
+## Getting Started
+
+Use Python in a virtual environment. A Gemini API key is needed for generated answers, but not for the retrieval benchmark.
+
+```sh
+git clone https://github.com/BlxrryFxce17/qatar-rag-qa.git
+cd qatar-rag-qa
+python -m venv .venv
+# macOS/Linux: source .venv/bin/activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+Set **`GEMINI_API_KEY`** in your shell before starting the app. Use your own key and never commit it to this repository.
+
+```sh
+python -m streamlit run src/app_streamlit.py
+```
+
+Open the local address shown by Streamlit and ask a question about the report. The app uses the checked-in index at `data/qatar_chunks_embeddings.npz`. FastEmbed may download its embedding model on the first run.
+
+## Rebuild the Index
+
+The checked-in index is enough to start. To rebuild it, install Poppler and Tesseract OCR and make Poppler available on your `PATH`. The ingestion script sets Tesseract to a Windows path; adjust that path locally if your installation differs. From the repository root:
+
+```sh
+python -m src.ingest
+```
+
+This reads `data/qatar_test_doc.pdf` and writes its text chunks, page numbers, and embeddings to the NPZ index. Load only trusted index files: NumPy pickle loading is enabled for the text array.
+
+## Evaluate Retrieval
+
+```sh
+python -m src.eval
+```
+
+The benchmark measures **Recall@10** over five hand-picked questions. A hit means at least one expected page appeared in the top 10 chunks. This checks retrieval, not the factual accuracy of Gemini's generated answers.
+
+## How It Works
+
+| Stage | Implementation |
+| --- | --- |
+| Extract and index | [src/ingest.py](src/ingest.py) |
+| Rank chunks and return page numbers | [src/retriever.py](src/retriever.py) |
+| Build document context and call Gemini | [src/qa_chain.py](src/qa_chain.py) |
+| Show the answer | [src/app_streamlit.py](src/app_streamlit.py) |
+| Evaluate page retrieval | [src/eval.py](src/eval.py) |
+
+The current execution path uses a NumPy NPZ index. The repository also contains a Chroma artifact; this path does not require a Chroma service.
+
+## Limitations and Next Steps
+
+This is a research demo for one document. OCR can miss details and generated citations should be checked against the PDF. Possible next steps include multi-document indexing, metadata filters, a larger benchmark, and separate evaluation for answer accuracy and grounding.
+
+## Author
+
+Akash Verma ([BlxrryFxce17](https://github.com/BlxrryFxce17)). For background and implementation notes, see the [project report](report.pdf). Feedback is welcome through GitHub issues or pull requests.
